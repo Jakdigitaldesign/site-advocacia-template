@@ -27,6 +27,7 @@ html {
   font-family: var(--fonte-corpo);
   color: var(--cor-texto);
   background-color: var(--cor-fundo);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -36,6 +37,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 h1, h2, h3, .font-serif-institucional {
