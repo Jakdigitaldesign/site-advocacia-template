@@ -1,0 +1,66 @@
+---
+import { escritorioConfig, type AreaAtuacao } from '../data/escritorio';
+
+const { areasAtuacao } = escritorioConfig;
+
+// Mapeamento de ícones SVG inline discretos para cada ramo do direito empresarial
+const caminhosIcones: Record<AreaAtuacao['icone'], string> = {
+  societario:
+    'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01',
+  contrato:
+    'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+  tributario:
+    'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z',
+  trabalhista:
+    'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+  lgpd:
+    'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+  contencioso:
+    'M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3',
+};
+---
+
+<section id="areas-atuacao" class="border-b border-[var(--cor-borda)] bg-[var(--cor-fundo)] py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--cor-destaque)]">
+        Especialidades Jurídicas
+      </p>
+      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-[var(--cor-primaria)] sm:text-3xl">
+        {areasAtuacao.titulo}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-[var(--cor-texto-suave)]">
+        {areasAtuacao.subtitulo}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {areasAtuacao.lista.map((area) => (
+        <article class="flex flex-col rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-superficie)] p-6 shadow-xs transition-shadow hover:shadow-md">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded border border-[var(--cor-destaque)]/25 bg-[var(--cor-primaria)]/5 text-[var(--cor-primaria)]">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d={caminhosIcones[area.icone]} />
+            </svg>
+          </div>
+
+          <h3 class="text-lg font-semibold text-[var(--cor-primaria)]">
+            {area.titulo}
+          </h3>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--cor-texto-suave)]">
+            {area.resumo}
+          </p>
+
+          <ul class="mt-5 space-y-2 border-t border-[var(--cor-borda)] pt-4 text-sm text-[var(--cor-texto)]">
+            {area.itens.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cor-destaque)]" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

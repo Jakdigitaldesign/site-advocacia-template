@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { escritorioConfig } from '../data/escritorio';
+
+const { razaoSocial, registroSociedadeOab, lgpd, contato } = escritorioConfig;
+---
+
+<BaseLayout
+  titulo={`Termos de Uso | ${escritorioConfig.nome}`}
+  descricao={`Termos de Uso do site institucional de ${razaoSocial}.`}
+>
+  <section class="bg-[var(--cor-primaria)] py-12 text-white sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--cor-destaque-claro)]">
+        Condições de Navegação
+      </p>
+      <h1 class="mt-2 text-3xl font-semibold sm:text-4xl">Termos de Uso</h1>
+      <p class="mt-2 text-sm text-slate-300">
+        Última atualização: {lgpd.ultimaAtualizacao}
+      </p>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-4xl px-4 py-12 text-sm leading-relaxed text-[var(--cor-texto)] sm:px-6 lg:px-8">
+    <div class="space-y-8 rounded-lg border border-[var(--cor-borda)] bg-white p-6 sm:p-10">
+      <section>
+        <h2 class="text-xl font-semibold text-[var(--cor-primaria)]">1. Objeto e Natureza Informativa</h2>
+        <p class="mt-2 text-[var(--cor-texto-suave)]">
+          Este website pertence a <strong>{razaoSocial}</strong> ({registroSociedadeOab}) e possui finalidade estritamente institucional e informativa, em observância ao Estatuto da Advocacia e ao Provimento CFOAB nº 205/2021.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-[var(--cor-primaria)]">2. Ausência de Relação Advogado-Cliente Automática</h2>
+        <p class="mt-2 text-[var(--cor-texto-suave)]">
+          A simples leitura do conteúdo deste site ou o envio de mensagem pelo formulário de contato não estabelece relação contratual ou mandato advocatício, nem substitui análise jurídica formal do caso concreto. A contratação somente se aperfeiçoa mediante verificação prévia de conflito de interesses e assinatura de contrato de honorários específico.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-[var(--cor-primaria)]">3. Propriedade Intelectual</h2>
+        <p class="mt-2 text-[var(--cor-texto-suave)]">
+          Os textos institucionais, marcas, logotipos e elementos visuais próprios exibidos neste site pertencem ao Escritório ou são utilizados sob licença válida, sendo vedada a reprodução comercial não autorizada.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-[var(--cor-primaria)]">4. Limitação de Responsabilidade e Links Externos</h2>
+        <p class="mt-2 text-[var(--cor-texto-suave)]">
+          Embora mantenhamos esforços para assegurar a disponibilidade e exatidão das informações institucionais, não nos responsabilizamos por indisponibilidades técnicas temporárias de terceiros ou pelo conteúdo de plataformas externas acessadas por links (como WhatsApp, mapas ou redes sociais).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold text-[var(--cor-primaria)]">5. Legislação Aplicável e Foro</h2>
+        <p class="mt-2 text-[var(--cor-texto-suave)]">
+          Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da <strong>{lgpd.foroEleito}</strong> para dirimir eventuais controvérsias, salvo disposição legal em contrário. Dúvidas podem ser encaminhadas para {contato.email}.
+        </p>
+      </section>
+
+      <div class="border-t border-[var(--cor-borda)] pt-6">
+        <a href="/" class="text-sm font-semibold text-[var(--cor-primaria)] hover:text-[var(--cor-destaque)]">
+          &larr; Voltar para a página inicial
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

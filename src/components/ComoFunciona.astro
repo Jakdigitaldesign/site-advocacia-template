@@ -1,0 +1,51 @@
+---
+import { escritorioConfig } from '../data/escritorio';
+
+const { comoFunciona } = escritorioConfig;
+---
+
+<section id="como-funciona" class="border-b border-[var(--cor-borda)] bg-[var(--cor-primaria)] py-16 text-white sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--cor-destaque-claro)]">
+          Transparência Operacional
+        </p>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          {comoFunciona.titulo}
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-slate-300">
+          {comoFunciona.subtitulo}
+        </p>
+      </div>
+
+      <div class="rounded border border-[var(--cor-destaque-claro)]/30 bg-white/5 px-4 py-3 text-xs leading-relaxed text-slate-200 lg:max-w-xs">
+        <strong class="block font-semibold text-[var(--cor-destaque-claro)]">Presencial, Online ou Híbrido</strong>
+        {comoFunciona.modalidadesNota}
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {comoFunciona.etapas.map((etapa) => (
+        <article class="flex flex-col rounded-lg border border-white/15 bg-white/[0.04] p-6">
+          <div class="flex items-center justify-between">
+            <span class="font-serif-institucional text-2xl font-semibold text-[var(--cor-destaque-claro)]">
+              {etapa.numero}
+            </span>
+            <span class="rounded bg-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-200">
+              {etapa.modalidade}
+            </span>
+          </div>
+
+          <h3 class="mt-4 text-lg font-semibold text-white">
+            {etapa.titulo}
+          </h3>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            {etapa.descricao}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

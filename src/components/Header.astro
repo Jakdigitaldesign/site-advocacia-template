@@ -1,0 +1,112 @@
+---
+import { escritorioConfig } from '../data/escritorio';
+
+const linksNavegacao = [
+  { label: 'Áreas de Atuação', href: '/#areas-atuacao' },
+  { label: 'O Escritório', href: '/#sobre' },
+  { label: 'Atendimento', href: '/#como-funciona' },
+  { label: 'Dúvidas Frequentes', href: '/#faq' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--cor-borda)] bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <!-- Logotipo / Nome Institucional -->
+    <a href="/" class="flex items-center gap-3 group" aria-label={`Página inicial - ${escritorioConfig.nome}`}>
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[var(--cor-destaque)]/40 bg-[var(--cor-primaria)] font-serif-institucional text-sm font-semibold tracking-wider text-[var(--cor-destaque-claro)] transition-colors group-hover:bg-[var(--cor-secundaria)]">
+        {escritorioConfig.sigla}
+      </span>
+      <div class="flex flex-col">
+        <span class="font-serif-institucional text-base font-semibold leading-tight tracking-tight text-[var(--cor-primaria)] sm:text-lg">
+          {escritorioConfig.nomeCurto}
+        </span>
+        <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--cor-texto-suave)]">
+          Advocacia Empresarial
+        </span>
+      </div>
+    </a>
+
+    <!-- Navegação Desktop -->
+    <nav aria-label="Navegação principal" class="hidden items-center gap-7 md:flex">
+      {linksNavegacao.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-medium text-[var(--cor-texto-suave)] transition-colors hover:text-[var(--cor-primaria)]"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/#contato"
+        class="inline-flex items-center justify-center rounded border border-[var(--cor-primaria)] bg-[var(--cor-primaria)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--cor-secundaria)]"
+      >
+        Contato
+      </a>
+    </nav>
+
+    <!-- Botão Menu Mobile -->
+    <button
+      id="btn-menu-mobile"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+      aria-label="Abrir menu de navegação"
+      class="inline-flex items-center justify-center rounded border border-[var(--cor-borda)] p-2 text-[var(--cor-primaria)] transition-colors hover:bg-slate-100 md:hidden"
+    >
+      <svg id="icone-abrir" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="icone-fechar" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Gaveta Mobile -->
+  <nav
+    id="menu-mobile"
+    aria-label="Menu mobile"
+    class="hidden border-t border-[var(--cor-borda)] bg-white px-4 py-4 md:hidden"
+  >
+    <div class="flex flex-col space-y-3">
+      {linksNavegacao.map((item) => (
+        <a
+          href={item.href}
+          class="menu-mobile-link rounded px-2 py-1.5 text-sm font-medium text-[var(--cor-texto)] hover:bg-slate-50"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/#contato"
+        class="menu-mobile-link mt-2 inline-flex items-center justify-center rounded bg-[var(--cor-primaria)] px-4 py-2.5 text-sm font-medium text-white"
+      >
+        Contato e Agendamento
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btnMenu = document.getElementById('btn-menu-mobile');
+  const menuMobile = document.getElementById('menu-mobile');
+  const iconeAbrir = document.getElementById('icone-abrir');
+  const iconeFechar = document.getElementById('icone-fechar');
+  const linksMobile = document.querySelectorAll('.menu-mobile-link');
+
+  function toggleMenu(forcarFechar = false) {
+    if (!btnMenu || !menuMobile || !iconeAbrir || !iconeFechar) return;
+    const estaAberto = btnMenu.getAttribute('aria-expanded') === 'true';
+    const proximoEstado = forcarFechar ? false : !estaAberto;
+
+    btnMenu.setAttribute('aria-expanded', String(proximoEstado));
+    menuMobile.classList.toggle('hidden', !proximoEstado);
+    iconeAbrir.classList.toggle('hidden', proximoEstado);
+    iconeFechar.classList.toggle('hidden', !proximoEstado);
+  }
+
+  btnMenu?.addEventListener('click', () => toggleMenu());
+  linksMobile.forEach((link) => {
+    link.addEventListener('click', () => toggleMenu(true));
+  });
+</script>

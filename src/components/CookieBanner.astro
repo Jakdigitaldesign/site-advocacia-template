@@ -1,0 +1,75 @@
+---
+import { escritorioConfig } from '../data/escritorio';
+---
+
+<aside
+  id="cookie-banner"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Aviso de Privacidade e Cookies"
+  class="fixed right-4 bottom-4 left-4 z-50 mx-auto hidden max-w-4xl rounded-lg border border-[var(--cor-destaque)]/40 bg-[var(--cor-primaria)] p-5 text-white shadow-2xl sm:p-6"
+>
+  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--cor-destaque-claro)]">
+        Privacidade e Cookies (LGPD)
+      </p>
+      <p class="mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+        {escritorioConfig.lgpd.cookiesTextoBanner}{' '}
+        <a href="/politica-de-privacidade" class="underline hover:text-[var(--cor-destaque-claro)]">
+          Saiba mais na Política de Privacidade
+        </a>.
+      </p>
+    </div>
+
+    <div class="flex shrink-0 flex-wrap gap-2.5">
+      <button
+        id="btn-cookie-essenciais"
+        type="button"
+        class="cursor-pointer rounded border border-white/25 bg-transparent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/10"
+      >
+        Apenas essenciais
+      </button>
+      <button
+        id="btn-cookie-aceitar"
+        type="button"
+        class="cursor-pointer rounded bg-[var(--cor-destaque)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#765A38]"
+      >
+        Aceitar todos
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const CHAVE_CONSENTIMENTO = 'lgpd_cookie_consent_v1';
+  const banner = document.getElementById('cookie-banner');
+  const btnAceitar = document.getElementById('btn-cookie-aceitar');
+  const btnEssenciais = document.getElementById('btn-cookie-essenciais');
+  const btnReabrir = document.getElementById('btn-reabrir-cookies');
+
+  function salvarEscolha(nivel: 'todos' | 'essenciais') {
+    const payload = {
+      nivel,
+      data: new Date().toISOString(),
+    };
+    localStorage.setItem(CHAVE_CONSENTIMENTO, JSON.stringify(payload));
+    banner?.classList.add('hidden');
+  }
+
+  // Exibe o banner apenas se ainda não houver preferência registrada
+  try {
+    const salvo = localStorage.getItem(CHAVE_CONSENTIMENTO);
+    if (!salvo) {
+      banner?.classList.remove('hidden');
+    }
+  } catch {
+    banner?.classList.remove('hidden');
+  }
+
+  btnAceitar?.addEventListener('click', () => salvarEscolha('todos'));
+  btnEssenciais?.addEventListener('click', () => salvarEscolha('essenciais'));
+  btnReabrir?.addEventListener('click', () => {
+    banner?.classList.remove('hidden');
+  });
+</script>

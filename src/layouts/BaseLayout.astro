@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+import { escritorioConfig } from '../data/escritorio';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  titulo = escritorioConfig.seo.tituloPadrao,
+  descricao = escritorioConfig.seo.descricaoPadrao,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, escritorioConfig.seo.urlBase).toString();
+const { tema, nome, contato, registroSociedadeOab, seo } = escritorioConfig;
+
+// Dados estruturados Schema.org (LegalService) para indexação qualificada no Google
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: nome,
+  description: seo.descricaoPadrao,
+  url: seo.urlBase,
+  telephone: contato.telefoneExibicao,
+  email: contato.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: contato.endereco.logradouro,
+    addressLocality: 'São Paulo',
+    addressRegion: 'SP',
+    postalCode: contato.endereco.cep,
+    addressCountry: 'BR',
+  },
+  openingHours: 'Mo-Fr 09:00-18:00',
+  identifier: registroSociedadeOab,
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Essencial -->
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="keywords" content={seo.palavrasChave} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={seo.ogImage} />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={seo.ogImage} />
+
+    <!-- Tipografia Institucional (Lora + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Injeção dinâmica do tema de src/data/escritorio.ts nas variáveis :root -->
+    <style
+      set:html={`
+        :root {
+          --cor-primaria: ${tema.corPrimaria};
+          --cor-primaria-escura: ${tema.corPrimariaEscura};
+          --cor-secundaria: ${tema.corSecundaria};
+          --cor-destaque: ${tema.corDestaque};
+          --cor-destaque-claro: ${tema.corDestaqueClaro};
+          --cor-fundo: ${tema.corFundo};
+          --cor-superficie: ${tema.corSuperficie};
+          --cor-texto: ${tema.corTexto};
+          --cor-texto-suave: ${tema.corTextoSuave};
+          --cor-borda: ${tema.corBorda};
+        }
+      `}
+    />
+
+    <!-- Dados Estruturados JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+
+  <body class="bg-[var(--cor-fundo)] text-[var(--cor-texto)] antialiased selection:bg-[var(--cor-destaque)] selection:text-white">
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[var(--cor-primaria)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+    >
+      Ir para o conteúdo principal
+    </a>
+
+    <Header />
+
+    <main id="conteudo-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <CookieBanner />
+  </body>
+</html>

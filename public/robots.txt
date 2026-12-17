@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Atualize com a URL definitiva do domínio do cliente
+Sitemap: https://www.monteirovaladares.adv.br/sitemap.xml
