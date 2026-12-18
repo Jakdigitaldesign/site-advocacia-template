@@ -88,8 +88,7 @@ export const escritorioConfig = {
       "Assessoria jurídica empresarial em Direito Societário, Contratos, Tributário, Trabalhista Preventivo e LGPD. Atendimento presencial e online em todo o Brasil.",
     palavrasChave:
       "advocacia empresarial, direito societário, contratos comerciais, consultoria tributária, compliance, LGPD, advogado para empresas",
-    ogImage:
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
+    ogImage: "/images/hero.jpeg",
   },
 
   // --------------------------------------------------------------------------
@@ -134,8 +133,7 @@ export const escritorioConfig = {
       "Atuamos ao lado de sócios, diretores e gestores na estruturação de negócios, prevenção de passivos e condução técnica de demandas societárias, contratuais e tributárias.",
     ctaPrimarioTexto: "Agendar conversa inicial",
     ctaSecundarioTexto: "Conhecer áreas de atuação",
-    imagemUrl:
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80",
+    imagemUrl: "/images/hero.jpeg",
     imagemAlt:
       "Sala de reuniões corporativa com arquitetura sóbria e iluminação natural",
     destaques: [
@@ -239,7 +237,7 @@ export const escritorioConfig = {
       "Nossa atuação combina consultoria preventiva contínua e condução estratégica de demandas complexas, sempre pautada pelo sigilo profissional, pela ética da advocacia e pela transparência em cada etapa do trabalho.",
     ],
     imagemUrl:
-      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1758518731462-d091b0b4ed0d?q=80&w=1031&auto=format&fit=crop&w=1400&q=80",
     imagemAlt: "Reunião executiva entre sócios e gestores em mesa corporativa",
     valores: [
       {
