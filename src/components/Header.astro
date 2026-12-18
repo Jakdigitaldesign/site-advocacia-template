@@ -9,18 +9,18 @@ const linksNavegacao = [
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--cor-borda)] bg-white/95 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-(--cor-borda) bg-white/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
     <!-- Logotipo / Nome Institucional -->
     <a href="/" class="flex items-center gap-3 group" aria-label={`Página inicial - ${escritorioConfig.nome}`}>
-      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[var(--cor-destaque)]/40 bg-[var(--cor-primaria)] font-serif-institucional text-sm font-semibold tracking-wider text-[var(--cor-destaque-claro)] transition-colors group-hover:bg-[var(--cor-secundaria)]">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-(--cor-destaque)/40 bg-(--cor-primaria) font-serif-institucional text-sm font-semibold tracking-wider text-(--cor-destaque-claro) transition-colors group-hover:bg-(--cor-secundaria)">
         {escritorioConfig.sigla}
       </span>
       <div class="flex flex-col">
-        <span class="font-serif-institucional text-base font-semibold leading-tight tracking-tight text-[var(--cor-primaria)] sm:text-lg">
+        <span class="font-serif-institucional text-base font-semibold leading-tight tracking-tight text-(--cor-primaria) sm:text-lg">
           {escritorioConfig.nomeCurto}
         </span>
-        <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--cor-texto-suave)]">
+        <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-(--cor-texto-suave)">
           Advocacia Empresarial
         </span>
       </div>
@@ -31,14 +31,14 @@ const linksNavegacao = [
       {linksNavegacao.map((item) => (
         <a
           href={item.href}
-          class="text-sm font-medium text-[var(--cor-texto-suave)] transition-colors hover:text-[var(--cor-primaria)]"
+          class="text-sm font-medium text-(--cor-texto-suave) transition-colors hover:text-(--cor-primaria)"
         >
           {item.label}
         </a>
       ))}
       <a
         href="/#contato"
-        class="inline-flex items-center justify-center rounded border border-[var(--cor-primaria)] bg-[var(--cor-primaria)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--cor-secundaria)]"
+        class="inline-flex items-center justify-center rounded border border-(--cor-primaria) bg-(--cor-primaria) px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-(--cor-secundaria)"
       >
         Contato
       </a>
@@ -51,7 +51,7 @@ const linksNavegacao = [
       aria-expanded="false"
       aria-controls="menu-mobile"
       aria-label="Abrir menu de navegação"
-      class="inline-flex items-center justify-center rounded border border-[var(--cor-borda)] p-2 text-[var(--cor-primaria)] transition-colors hover:bg-slate-100 md:hidden"
+      class="inline-flex items-center justify-center rounded border border-(--cor-borda) p-2 text-(--cor-primaria) transition-colors hover:bg-slate-100 md:hidden"
     >
       <svg id="icone-abrir" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -66,20 +66,20 @@ const linksNavegacao = [
   <nav
     id="menu-mobile"
     aria-label="Menu mobile"
-    class="hidden border-t border-[var(--cor-borda)] bg-white px-4 py-4 md:hidden"
+    class="hidden border-t border-(--cor-borda) bg-white px-4 py-4 md:hidden"
   >
     <div class="flex flex-col space-y-3">
       {linksNavegacao.map((item) => (
         <a
           href={item.href}
-          class="menu-mobile-link rounded px-2 py-1.5 text-sm font-medium text-[var(--cor-texto)] hover:bg-slate-50"
+          class="menu-mobile-link rounded px-2 py-1.5 text-sm font-medium text-(--cor-texto) hover:bg-slate-50"
         >
           {item.label}
         </a>
       ))}
       <a
         href="/#contato"
-        class="menu-mobile-link mt-2 inline-flex items-center justify-center rounded bg-[var(--cor-primaria)] px-4 py-2.5 text-sm font-medium text-white"
+        class="menu-mobile-link mt-2 inline-flex items-center justify-center rounded bg-(--cor-primaria) px-4 py-2.5 text-sm font-medium text-white"
       >
         Contato e Agendamento
       </a>

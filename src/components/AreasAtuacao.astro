@@ -20,41 +20,41 @@ const caminhosIcones: Record<AreaAtuacao['icone'], string> = {
 };
 ---
 
-<section id="areas-atuacao" class="border-b border-[var(--cor-borda)] bg-[var(--cor-fundo)] py-16 sm:py-20">
+<section id="areas-atuacao" class="border-b border-(--cor-borda) bg-(--cor-fundo) py-16 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--cor-destaque)]">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-(--cor-destaque)">
         Especialidades Jurídicas
       </p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-[var(--cor-primaria)] sm:text-3xl">
+      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-(--cor-primaria) sm:text-3xl">
         {areasAtuacao.titulo}
       </h2>
-      <p class="mt-3 text-base leading-relaxed text-[var(--cor-texto-suave)]">
+      <p class="mt-3 text-base leading-relaxed text-(--cor-texto-suave)">
         {areasAtuacao.subtitulo}
       </p>
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {areasAtuacao.lista.map((area) => (
-        <article class="flex flex-col rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-superficie)] p-6 shadow-xs transition-shadow hover:shadow-md">
-          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded border border-[var(--cor-destaque)]/25 bg-[var(--cor-primaria)]/5 text-[var(--cor-primaria)]">
+        <article class="flex flex-col rounded-lg border border-(--cor-borda) bg-(--cor-superficie) p-6 shadow-xs transition-shadow hover:shadow-md">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded border border-(--cor-destaque)/25 bg-(--cor-primaria)/5 text-(--cor-primaria)">
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d={caminhosIcones[area.icone]} />
             </svg>
           </div>
 
-          <h3 class="text-lg font-semibold text-[var(--cor-primaria)]">
+          <h3 class="text-lg font-semibold text-(--cor-primaria)">
             {area.titulo}
           </h3>
 
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--cor-texto-suave)]">
+          <p class="mt-2.5 text-sm leading-relaxed text-(--cor-texto-suave)">
             {area.resumo}
           </p>
 
-          <ul class="mt-5 space-y-2 border-t border-[var(--cor-borda)] pt-4 text-sm text-[var(--cor-texto)]">
+          <ul class="mt-5 space-y-2 border-t border-(--cor-borda) pt-4 text-sm text-(--cor-texto)">
             {area.itens.map((item) => (
               <li class="flex items-start gap-2">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cor-destaque)]" aria-hidden="true"></span>
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--cor-destaque)" aria-hidden="true"></span>
                 <span>{item}</span>
               </li>
             ))}

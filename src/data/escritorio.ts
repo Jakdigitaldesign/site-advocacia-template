@@ -81,7 +81,7 @@ export const escritorioConfig = {
   // 3. SEO E METADADOS
   // --------------------------------------------------------------------------
   seo: {
-    urlBase: "https://www.monteirovaladares.adv.br",
+    urlBase: "https://www.monteiro-advocacia-empresarial.pages.dev",
     tituloPadrao:
       "Monteiro & Valadares Advogados | Advocacia Empresarial Estratégica",
     descricaoPadrao:
